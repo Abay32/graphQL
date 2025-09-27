@@ -1,0 +1,22 @@
+package com.api.graphQL.model;
+
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+public record Author(Integer id, String firstname,  String lastname) {
+
+    public static List<Author> authors = Arrays.asList(
+            new Author(1, "Mama","Samba"),
+            new Author(2, "Jamila", "Hassen"),
+            new Author(3,"James", "Brown")
+        );
+
+    public static Optional<Author> getAuthorById(Integer id) {
+        return authors.stream()
+                .filter(b->b.id.equals(id))
+                .findFirst();
+    }
+
+}
